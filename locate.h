@@ -147,24 +147,23 @@ inline Location locate(IUIAutomation* u,Target t, bool clicked, POINT pt) {
     bool native=nativeCaret(t,g,nat);
     GetWindowRect(t.focus,&frame);
     if(standard) {
-        if ((GetWindowLongPtrW(t.focus,GWL_STYLE)&(ES_PASSWORD|ES_READONLY)) ||
+        if ((GetWindowLongPtrW(t.focus,GWL_STYLE)&ES_READONLY) ||
             (clicked && !contains(frame,pt,3))) return {};
         if (native && inBox(frame,nat)) return {Source::Native,nat};
     }
     Com<IUIAutomationElement> e;
     bool editable=standard || console || word, verified=false, empty=false;
     if(u && SUCCEEDED(u->GetFocusedElement(e.out())) && e) {
-        BOOL pass=FALSE, off=FALSE, focus=TRUE;
+        BOOL off=FALSE, focus=TRUE;
         int kind=0, pid=0;
         DWORD owner=0, outer=0;
         GetWindowThreadProcessId(t.focus,&owner);
         GetWindowThreadProcessId(t.top,&outer);
         e->get_CurrentProcessId(&pid);
         if(pid && (DWORD)pid!=owner && (DWORD)pid!=outer && !console) return {};
-        e->get_CurrentIsPassword(&pass);
         e->get_CurrentIsOffscreen(&off);
         HRESULT focusResult=e->get_CurrentHasKeyboardFocus(&focus);
-        if(pass || off || !focus) return {};
+        if(off || !focus) return {};
         e->get_CurrentControlType(&kind);
         RECT area{};
         if(SUCCEEDED(e->get_CurrentBoundingRectangle(&area)) && !IsRectEmpty(&area)) {
