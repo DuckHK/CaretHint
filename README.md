@@ -2,21 +2,7 @@
 
 这是一个面向 Windows 10/11 x64 和微软拼音的 C++17 托盘程序。发布文件只需 CaretHint.exe，不需要安装编译工具。源码包不含可执行文件。
 
-## 在线编译
-
-本仓库已配置 GitHub Actions。每次向仓库推送代码、提交 Pull Request，或手动启动工作流时，都会在 Windows x64 runner 上运行测试并编译。
-
-手动编译步骤：
-
-1. 打开仓库的 **Actions** 页面。
-2. 选择 **Build CaretHint** 工作流。
-3. 点击 **Run workflow**，选择分支并启动。
-4. 等待测试和编译完成后，打开对应的 workflow run。
-5. 在页面底部的 **Artifacts** 区域下载 `CaretHint-windows-x64`，解压即可得到 `CaretHint.exe`。
-
-Artifact 默认保留 14 天。若测试失败，工作流会停止并显示失败步骤的日志。
-
-## 本地构建
+## 构建
 
 源码是 C++17。使用 Windows x64 版 Zig 0.14.1 附带的 Clang 和 MinGW 头文件、导入库，不需要安装 Visual Studio。把源码解压到可写目录，确认 build.cmd 和 main.cpp 在同一层。
 
